@@ -1,0 +1,20 @@
+{
+  "tools/kiwix-tools_macos-arm64-3.8.2.tar.gz": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_macos-arm64-3.8.2.tar.gz",
+  "tools/maplibre-gl.js": "https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.js",
+  "tools/maplibre-gl.css": "https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.css",
+  "tools/font/0-255.pbf": "https://demotiles.maplibre.org/font/Open%20Sans%20Semibold/0-255.pbf",
+  "tools/font/256-511.pbf": "https://demotiles.maplibre.org/font/Open%20Sans%20Semibold/256-511.pbf",
+  "tools/font/512-767.pbf": "https://demotiles.maplibre.org/font/Open%20Sans%20Semibold/512-767.pbf",
+  "tools/font/768-1023.pbf": "https://demotiles.maplibre.org/font/Open%20Sans%20Semibold/768-1023.pbf",
+  "tools/font/8192-8447.pbf": "https://demotiles.maplibre.org/font/Open%20Sans%20Semibold/8192-8447.pbf",
+  "tools/font/8448-8703.pbf": "https://demotiles.maplibre.org/font/Open%20Sans%20Semibold/8448-8703.pbf",
+  "tools/font/8704-8959.pbf": "https://demotiles.maplibre.org/font/Open%20Sans%20Semibold/8704-8959.pbf",
+  "tools/font/12288-12543.pbf": "https://demotiles.maplibre.org/font/Open%20Sans%20Semibold/12288-12543.pbf",
+  "programming/python-3.12-docs-html.zip": "https://docs.python.org/3.12/archives/python-3.12-docs-html.zip",
+  "sources/runtime/Python-3.12.12.tar.xz": "https://www.python.org/ftp/python/3.12.12/Python-3.12.12.tar.xz",
+  "sources/runtime/node-v24.6.0.tar.xz": "https://nodejs.org/dist/v24.6.0/node-v24.6.0.tar.xz",
+  "sources/runtime/onnxruntime-1.32.0.tar.gz": "https://codeload.github.com/microsoft/onnxruntime/tar.gz/refs/tags/v1.32.0",
+  "tools/MapLibre-LICENSE.txt": "https://raw.githubusercontent.com/maplibre/maplibre-gl-js/v5.15.0/LICENSE.txt",
+  "tools/OpenSans-OFL.txt": "https://raw.githubusercontent.com/google/fonts/main/ofl/opensans/OFL.txt",
+  "tools/kiwix-tools_macos-arm64-3.8.2.tar.gz.md5": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_macos-arm64-3.8.2.tar.gz.md5"
+}

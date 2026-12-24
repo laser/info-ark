@@ -1,0 +1,31 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/../library/maps"
+pids=()
+for state in california arizona nevada oregon; do
+  (
+    base=https://download.geofabrik.de/north-america/us
+    for ext in mbtiles pbf; do
+      if [[ $ext == pbf && ${1:-} == tiles ]]; then continue; fi
+      if [[ $ext == mbtiles ]]; then
+        file=$state-shortbread-1.0.mbtiles
+        url=$base/$state/$file
+      else
+        file=$state-latest.osm.pbf
+        url=$base/$file
+      fi
+      if [[ ! -s $file ]]; then
+        if [[ $ext == pbf && ! -f "$file.md5" ]]; then
+          curl -fsSL --retry 5 -o "$file.md5" "$url.md5"
+        fi
+        curl -fLsS --retry 8 --retry-all-errors -C - -o "$file.part" "$url"
+        if [[ $ext == pbf ]]; then
+          test "$(md5 -q "$file.part")" = "$(cut -d' ' -f1 "$file.md5")"
+        fi
+        mv "$file.part" "$file"
+      fi
+    done
+  ) &
+  pids+=($!)
+done
+for p in "${pids[@]}"; do wait "$p"; done

@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+python=cache/python/cpython-3.12.12-macos-aarch64-none/bin
+[[ -x "$python/python3.12" && -f .venv/pyvenv.cfg ]]
+ln -sfn "../../$python/python3.12" .venv/bin/python
+{ printf 'home = %s/%s\n' "$PWD" "$python"; grep -v '^home =' .venv/pyvenv.cfg; } > .venv/pyvenv.new
+mv .venv/pyvenv.new .venv/pyvenv.cfg
+mkdir -p cache/home cache/pi logs library installers benchmarks models/{qwen,muse,oss}

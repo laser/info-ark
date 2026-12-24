@@ -1,0 +1,11 @@
+{
+  "kiwix-tools": "f76e38bdc06b86b73ba8e84a5de234a0d6c3fa3d",
+  "maplibre-gl-js": "b457ca945cf746a75ecb5412a2165142faa159c0",
+  "mlx-audio": "a6fd88e302b25cbb65bba75fa95b62f9fe431e56",
+  "mlx-embeddings": "32981fa4e8064ed664b52071789dd18271fe4206",
+  "mlx-lm": "0d4d3d04f8ab7ce4a51e7209e8615755a48ba94d",
+  "mlx-vlm": "36494b42c7676081aa3c14878b3175b90c2fedf4",
+  "mlx": "cfc675e9e59cb6ee29a647cf8fe87ef844eff879",
+  "omlx": "9e7ef0703f902d0bbcdd5e61f707aef590cc9359",
+  "pi": "968e93846beaa5c881d32ed95dd8b7be072e323f"
+}

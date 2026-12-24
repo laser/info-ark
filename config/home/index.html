@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InfoArk · Home</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/home.css">
+<script defer src="/home.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<strong><svg viewBox="0 0 40 32" aria-hidden="true"><path fill="#ffc477" d="M0 30 15 3l8 14 5-9 12 22h-8L28 22l-5 9-8-15-8 14Z"/></svg>InfoArk</strong>
+<nav><a href="#home">Home</a><a href="#downloads">Downloads</a></nav>
+<span class="mode" id="mode">Connecting…</span>
+</div></header>
+<main class="wrap">
+<p role="alert" hidden id="error"></p>
+<section id="home">
+<div class="hero"><div class="eyebrow">LOCAL WORKSTATION</div>
+<h1>Field station</h1><p id="overview">Checking local resources…</p></div>
+<div class="columns">
+<div><h2>Quick access</h2><div id="links"></div></div>
+<div><h2>Services</h2><div class="panel" id="services"></div>
+<p class="hint">Services run on this computer. Open a resource to start its service automatically.</p></div>
+</div>
+</section>
+<section id="downloads" hidden>
+<h1>Downloads</h1><p id="storage"></p>
+<p class="notice" id="notice"></p><p role="status" id="result"></p>
+<div class="panel" id="packages"></div>
+</section>
+<section id="chat" hidden>
+<div class="bar"><h2>Local chat</h2><select id="model" aria-label="Model"></select><button id="clear">Clear chat</button></div>
+<p class="hint">Messages stay in this tab and are sent to your local AI. Reload to clear them.</p>
+<div class="panel" id="history" aria-live="polite"></div>
+<form><textarea aria-label="Message" placeholder="Ask your local model…" required maxlength="6000"></textarea><button>Send</button></form>
+</section>
+<footer><span>127.0.0.1 · Local access only</span><a href="#downloads" id="disk"></a></footer>
+</main></body></html>

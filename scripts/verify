@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+.venv/bin/python -IB scripts/runtime.py
+.venv/bin/python -IB scripts/download.py verify
+bin/info-ark doctor
+.venv/bin/python -IB scripts/library-integrity.py

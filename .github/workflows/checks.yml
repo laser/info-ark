@@ -1,0 +1,23 @@
+name: Public checkout
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  home:
+    strategy:
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: ./install.sh home
+      - run: .venv/bin/python -m unittest discover -s tests -p test_home.py -v
+      - run: |
+          ./bin/info-ark up --no-browser &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:18740/ | grep 'Field station'
+          curl -fsS http://127.0.0.1:18742/catalog

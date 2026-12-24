@@ -1,0 +1,11 @@
+#!/bin/bash
+# Online build only. Restores use the static files under library/maps/ca.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ulimit -Sn 2048
+export PYTHONPATH=cache/lib/py
+bash scripts/ca-ranges
+.venv/bin/python -B scripts/ca-index.py
+for kind in ranges points; do
+  .venv/bin/python -B scripts/ca-shards.py "$kind"
+done

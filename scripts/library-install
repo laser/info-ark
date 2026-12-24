@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+. scripts/env
+mkdir -p library/{maps,wikipedia,programming,tools,sources} cache/lib
+uv pip install --target cache/lib/py -r manifests/library-build.lock
+.venv/bin/python -B scripts/library-files.py
+tar -xzf library/tools/kiwix-tools_macos-arm64-3.8.2.tar.gz -C library/tools
+.venv/bin/python -B scripts/devdocs.py
+.venv/bin/python -B scripts/archive-sources.py
+.venv/bin/python -IB scripts/check-archives.py
+bash scripts/maps-download
+bash scripts/ca-addresses
+PYTHONPATH=cache/lib/py .venv/bin/python -B scripts/library-index.py
+.venv/bin/python -B scripts/wikipedia.py
+.venv/bin/python -B scripts/library-integrity.py record

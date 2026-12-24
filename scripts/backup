@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+[[ -n ${1:-} ]] || { echo 'Usage: scripts/backup /Volumes/Drive/Backups'; exit 2; }
+root=$(cd "$(dirname "$0")/.." && pwd -P)
+mkdir -p "$1"
+dest=$(cd "$1" && pwd -P)
+case "$dest/" in "$root/"*) echo 'Choose a destination outside the installation'; exit 2;; esac
+cd "$root"
+[[ -s manifests/models.sha256 ]] || { echo 'First run make verify'; exit 1; }
+[[ -s manifests/library.sha256 && -s library/sources/project.sha256 ]] || { echo 'Library incomplete. Run make library-install.'; exit 1; }
+if [[ -d .git ]] && git rev-parse --verify HEAD >/dev/null 2>&1; then
+  .venv/bin/python -IB scripts/archive-sources.py --project >logs/archive-backup.log 2>&1
+fi
+out=$(mktemp -d "$dest/info-ark-$(date +%Y%m%d-%H%M%S).XXXXXX")
+echo "$out"
+rsync -a --exclude='/models/' --exclude='/.git/' --exclude='/logs/' --exclude='/library/' \
+  --include='/cache/' --include='/cache/python/***' --exclude='/cache/*' \
+  --exclude='*.part' --exclude='__pycache__' --exclude='.DS_Store' \
+  --exclude='.env*' --exclude='auth.json' --include='cacert.pem' --exclude='*.pem' --exclude='*.key' ./ "$out/"
+scripts/copy-data "$root" "$out"
+cd "$out"
+scripts/relocate
+scripts/verify
+touch .backup-complete

@@ -1,0 +1,10 @@
+{
+  "defaultProvider": "local",
+  "defaultThinkingLevel": "high",
+  "defaultModel": "qwen",
+  "enabledModels": ["local/*"],
+  "collapseChangelog": true,
+  "quietStartup": true,
+  "hideThinkingBlock": false,
+  "retry": {"enabled": false}
+}

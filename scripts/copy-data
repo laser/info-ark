@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+# Clone on APFS to avoid duplicate writes on a same-volume recovery test.
+for dir in models library; do
+  if [[ $(stat -f %d "$1/$dir") == "$(stat -f %d "$2")" ]]; then
+    cp -cR "$1/$dir" "$2/"
+  else
+    rsync -a --exclude='*.part' "$1/$dir/" "$2/$dir/"
+  fi
+done

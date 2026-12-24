@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#193331;font:16px/1.55 -apple-system,BlinkMacSystemFont,sans-serif}
+header,nav,.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{background:#123b38;color:white;padding:18px 4vw;justify-content:space-between}
+strong{font-size:21px}a{color:#116661;text-underline-offset:4px}nav a{color:#f6f7ef;text-decoration:none}nav a[aria-current]{color:#ffda85;text-decoration:underline}
+main{margin:24px 4vw}#shelf{max-width:1070px;margin:6vh auto}small{font-weight:650;letter-spacing:2px;color:#577065}
+h1{font:normal 42px Georgia,serif;margin:12px 0}h2{font-size:20px}p{max-width:86ch}#summary,#map p,#shelf>p{color:#536563}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;margin:26px 0}.grid a{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid #cdd8ce;text-decoration:none;font-weight:550}
+.grid a:after{content:'PDF ↗';font-size:12px;white-space:nowrap;color:#697c70}.grid a:hover{background:#efeada}
+input,button,select{font:inherit;border:1px solid #a4b8b0;border-radius:6px;padding:8px 12px;color:inherit;background:white}button{cursor:pointer}
+.bar{gap:10px;margin-bottom:12px}.bar button{background:#15524c;color:white}.bar input{width:min(65vw,340px)}output{margin-left:auto;font:14px monospace}
+#canvas{height:calc(100dvh - 230px);min-height:380px;border-radius:10px;background:#e1e9df}
+#matches{position:absolute;z-index:5;max-width:90%;box-shadow:0 10px 26px #18423922}
+#matches button,aside button{display:block;text-align:left;width:100%;border:0;border-radius:0;overflow-wrap:anywhere}
+#matches button:hover,aside button:hover{background:#e0ece1}
+.reader{display:grid;grid-template-columns:minmax(195px,25%) 1fr;gap:18px}aside,article{height:calc(100dvh - 174px);overflow:auto;background:white;border-radius:10px;padding:15px}
+article{padding:22px 3vw}article p{color:inherit}article img{max-width:100%}article h1{font-size:30px}pre{overflow:auto;background:#f0f3ee;padding:16px}td,th{border:1px solid #ddd;padding:5px}
+@media(max-width:720px){.grid,.reader{grid-template-columns:1fr}aside{height:20vh}article{height:55vh}header,nav{gap:10px}nav a{font-size:14px}output{display:none}}

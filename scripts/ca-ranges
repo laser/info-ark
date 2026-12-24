@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p cache/lib/tiger
+cd cache/lib/tiger
+for ((n=1;n<=115;n+=2)); do printf 'tl_2025_06%03d_addrfeat.zip\n' "$n"; done | xargs -P 5 -n 1 bash -ec '
+  test -s "$1" || { curl -fsSL --retry 5 -o "$1.part" "https://www2.census.gov/geo/tiger/TIGER2025/ADDRFEAT/$1"; unzip -tq "$1.part" && mv "$1.part" "$1"; }
+' fetch
+if [[ ! -s ../counties.zip ]]; then
+  curl -fsSL --retry 5 https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/tl_2025_us_county.zip -o ../counties.zip.part
+  unzip -tq ../counties.zip.part && mv ../counties.zip.part ../counties.zip
+fi

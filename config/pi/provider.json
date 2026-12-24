@@ -1,0 +1,9 @@
+{
+  "api": "openai-completions",
+  "apiKey": "local-placeholder",
+  "compat": {
+    "supportsStore": false,
+    "supportsDeveloperRole": false,
+    "maxTokensField": "max_tokens"
+  }
+}

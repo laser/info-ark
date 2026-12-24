@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field library</title>
+<link rel="stylesheet" href="/tools/maplibre-gl.css"><link rel="stylesheet" href="/style.css">
+<script defer src="/tools/maplibre-gl.js"></script><script defer src="/app.js"></script></head>
+<body><header><strong>Field library</strong><nav><a id="home" hidden href="http://127.0.0.1:18740/">Home</a><a href="#shelf">References</a><a href="#map">Maps</a><a href="#docs">Programming</a><a id="wiki" href="http://127.0.0.1:18743/" hidden>Wikipedia ↗</a></nav></header>
+<main><section id="shelf"><small>INFOARK &nbsp; / &nbsp; OFFLINE COLLECTION</small>
+<h1>Reference shelf</h1><p id="summary">Loading local files…</p>
+<div class="grid"><div><h2>Personal references</h2><div id="reference"></div></div>
+<div><h2>Personal manuals</h2><div id="manuals"></div></div></div>
+<p>Add your own PDF files to library/reference or library/manuals and reload this page.</p>
+</section>
+<section id="map" hidden><div class="bar"><select id="state" aria-label="State"></select><input type="search" id="place" placeholder="CA address, town or coordinates" aria-label="Find a place"><button id="go">Go</button><button id="reset">State view</button><output id="coords"></output></div>
+<div id="result" role="status"></div><div id="matches"></div><div id="canvas"></div>
+<p>OpenStreetMap contributors · Geofabrik · ODbL 1.0. Local snapshots include some nearby towns across state lines. California address search covers all 58 counties. Include a comma before the city and a ZIP code. Address points come from Overture Maps. Census TIGER street estimates may include nonexistent numbers. No live closures or turn-by-turn routing.</p></section>
+<section id="docs" hidden><div class="bar"><select id="language" aria-label="Documentation"></select><input type="search" id="term" placeholder="Search topics…" aria-label="Search topics"><a href="/programming/python-3.12-docs-html.zip">Python HTML archive ↓</a></div>
+<div class="reader"><aside id="topics"></aside><article id="entry"></article></div></section>
+<noscript>This local reader requires JavaScript.</noscript></main></body></html>

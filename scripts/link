@@ -1,0 +1,18 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+target="$(pwd -P)/bin/info-ark"
+existing=$(command -v info-ark || :)
+if [[ -n "$existing" ]]; then
+  if [[ "$existing" -ef "$target" ]]; then exit 0; fi
+  echo "Existing info-ark command at $existing, leaving it untouched" >&2
+  exit 1
+fi
+for dir in /opt/homebrew/bin /usr/local/bin "$HOME/.local/bin" "$HOME/bin"; do
+  if [[ :$PATH: == *:"$dir":* && -w "$dir" && ! -e "$dir/info-ark" && ! -L "$dir/info-ark" ]]; then
+    ln -s "$target" "$dir/info-ark"
+    exit 0
+  fi
+done
+echo "No writable directory on PATH. Use $target" >&2
+exit 1

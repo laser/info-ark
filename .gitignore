@@ -1,0 +1,26 @@
+/models/
+/cache/
+/logs/
+/installers/
+/library/
+/.venv/
+/node_modules/
+**/__pycache__/
+*.pyc
+*.log
+*.part
+*.pem
+*.key
+.env*
+.DS_Store
+auth.json
+credentials*
+sessions/
+*.jsonl
+# Local reading material and downloaded assets, even if copied outside library/
+*.[pP][dD][fF]
+*.epub
+*.zim
+*.gguf
+*.safetensors
+*.mbtiles

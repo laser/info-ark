@@ -1,0 +1,195 @@
+{
+  "timestamp": "2026-12-21T18:22:05.988201-08:00",
+  "tests": {
+    "conversation": {
+      "reply": "Hello!",
+      "passed": true
+    },
+    "multi-turn": {
+      "reply": "kelp",
+      "passed": true
+    },
+    "instructions": {
+      "reply": "OAK",
+      "passed": true
+    },
+    "math": {
+      "reply": "695",
+      "passed": true
+    },
+    "knowledge": {
+      "reply": "The capital of Japan is **Tokyo**.",
+      "passed": true
+    },
+    "code": {
+      "reply": "square = lambda x: x * x",
+      "passed": true
+    },
+    "json": {
+      "reply": "{\"n\": 17}",
+      "passed": true
+    },
+    "tool": {
+      "reply": "LANTERN-73",
+      "passed": true
+    },
+    "image": {
+      "reply": "Blue",
+      "passed": true
+    },
+    "pi_chat": {
+      "reply": "PINE-23",
+      "passed": true
+    },
+    "pi_read": {
+      "reply": "MAPLE-849",
+      "passed": true
+    }
+  },
+  "contexts": {
+    "1024": {
+      "ttft": 8.07,
+      "seconds": 20.5,
+      "usage": {
+        "prompt_tokens": 1111,
+        "completion_tokens": 160,
+        "total_tokens": 1271,
+        "input_tokens": 1111,
+        "output_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 66
+        },
+        "time_to_first_token": 7.8,
+        "time_to_first_visible_token": 8.05,
+        "total_time": 20.48,
+        "prompt_eval_duration": 7.8,
+        "generation_duration": 12.69,
+        "prompt_tokens_per_second": 142.52,
+        "generation_tokens_per_second": 12.61
+      },
+      "answer": "BIRCH-719\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40",
+      "passed": true
+    },
+    "4096": {
+      "ttft": 26.86,
+      "seconds": 37.994,
+      "usage": {
+        "prompt_tokens": 4182,
+        "completion_tokens": 142,
+        "total_tokens": 4324,
+        "input_tokens": 4182,
+        "output_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "time_to_first_token": 26.62,
+        "time_to_first_visible_token": 26.84,
+        "total_time": 37.98,
+        "prompt_eval_duration": 26.62,
+        "generation_duration": 11.35,
+        "prompt_tokens_per_second": 157.07,
+        "generation_tokens_per_second": 12.51
+      },
+      "answer": "BIRCH-719\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40",
+      "passed": true
+    },
+    "16384": {
+      "ttft": 113.413,
+      "seconds": 127.489,
+      "usage": {
+        "prompt_tokens": 16470,
+        "completion_tokens": 142,
+        "total_tokens": 16612,
+        "input_tokens": 16470,
+        "output_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "time_to_first_token": 113.12,
+        "time_to_first_visible_token": 113.37,
+        "total_time": 127.45,
+        "prompt_eval_duration": 113.12,
+        "generation_duration": 14.34,
+        "prompt_tokens_per_second": 145.6,
+        "generation_tokens_per_second": 9.9
+      },
+      "answer": "BIRCH-719\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40",
+      "passed": true
+    },
+    "32768": {
+      "ttft": 225.451,
+      "seconds": 236.944,
+      "usage": {
+        "prompt_tokens": 32391,
+        "completion_tokens": 142,
+        "total_tokens": 32533,
+        "input_tokens": 32391,
+        "output_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "time_to_first_token": 225.15,
+        "time_to_first_visible_token": 225.4,
+        "total_time": 236.89,
+        "prompt_eval_duration": 225.15,
+        "generation_duration": 11.74,
+        "prompt_tokens_per_second": 143.87,
+        "generation_tokens_per_second": 12.09
+      },
+      "answer": "BIRCH-719\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40",
+      "passed": true
+    }
+  },
+  "disk_bytes": 19542761697,
+  "external_tcp_denied": true,
+  "initial_swap_mib": 0.0,
+  "server_ids": [
+    "muse",
+    "qwen"
+  ],
+  "peak_footprint_gib": 21.34,
+  "peak_rss_gib": 19.62,
+  "peak_swap_mib": 0,
+  "peak_pressure": 1,
+  "load_s": 3.338,
+  "loaded": true,
+  "first_request": {
+    "ttft": 4.092,
+    "seconds": 6.51,
+    "usage": {
+      "prompt_tokens": 320,
+      "completion_tokens": 36,
+      "total_tokens": 356,
+      "input_tokens": 320,
+      "output_tokens": 36,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      },
+      "time_to_first_token": 3.56,
+      "time_to_first_visible_token": 4.0,
+      "total_time": 6.42,
+      "prompt_eval_duration": 3.56,
+      "generation_duration": 2.85,
+      "prompt_tokens_per_second": 89.85,
+      "generation_tokens_per_second": 12.61
+    },
+    "answer": "BIRCH-719",
+    "passed": true
+  },
+  "unloaded": true
+}

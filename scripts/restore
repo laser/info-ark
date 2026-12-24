@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+source_dir=$(cd "$(dirname "$0")/.." && pwd -P)
+dest=${1:-"$HOME/dev/info-ark"}
+[[ -f "$source_dir/.backup-complete" ]] || { echo 'Incomplete backup'; exit 1; }
+mkdir -p "$(dirname "$dest")"
+mkdir "$dest" || { echo 'Choose a new destination'; exit 1; }
+rsync -a --exclude='/library/' --exclude='/models/' --exclude='/.backup-complete' "$source_dir/" "$dest/"
+"$source_dir/scripts/copy-data" "$source_dir" "$dest"
+cd "$dest"
+scripts/relocate
+scripts/verify
+if xcode-select -p >/dev/null 2>&1; then
+  git init -b main
+  git fetch "$PWD/library/sources/git/info-ark.bundle" refs/heads/main
+  git update-ref refs/heads/main FETCH_HEAD
+  git read-tree HEAD
+fi
+bin/info-ark doctor
+if [[ ${AI_SKIP_LINK:-0} != 1 ]]; then scripts/link; fi

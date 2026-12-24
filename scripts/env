@@ -1,0 +1,4 @@
+export UV_CACHE_DIR="$PWD/cache/uv" UV_PYTHON_INSTALL_DIR="$PWD/cache/python" UV_PYTHON_BIN_DIR="$PWD/cache/python-bin"
+export PIP_CACHE_DIR="$PWD/cache/pip" npm_config_cache="$PWD/cache/npm"
+export HF_HOME="$PWD/cache/hf" XDG_CACHE_HOME="$PWD/cache/xdg" PI_CODING_AGENT_DIR="$PWD/cache/pi"
+export PATH="$PWD/cache/bootstrap/bin:$PATH" PYTHONDONTWRITEBYTECODE=1

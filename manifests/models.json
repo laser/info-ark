@@ -1,0 +1,251 @@
+{
+  "qwen": {
+    "repo": "mlx-community/Qwen4-35B-A3B-4bit",
+    "revision": "8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+    "architecture": "Qwen4MoeForConditionalGeneration",
+    "files": {
+      ".gitattributes": {
+        "size": 1570,
+        "blob": "52373fe24473b1aa44333d318f578ae6bf04b49b"
+      },
+      "README.md": {
+        "size": 1958,
+        "blob": "d358481e6c92770ab1bce6dceeafe84a2c288147"
+      },
+      "chat_template.jinja": {
+        "size": 11897,
+        "blob": "b197b4ac286fe3d94b5958305738eb4467f7fd0c"
+      },
+      "config.json": {
+        "size": 4765,
+        "blob": "5db7f48126571555a513fc3a2b60a577ca0d0027"
+      },
+      "generation_config.json": {
+        "size": 201,
+        "blob": "8fd7f7dbbded6006f8dd45e83fca0bafe48f4a04"
+      },
+      "merges.txt": {
+        "size": 3600846,
+        "blob": "082fa0b34cdf962184f3a67d538477c5dc2ee7d8"
+      },
+      "model-00001-of-00007.safetensors": {
+        "size": 4840536296,
+        "sha256": "5e92b2bce2d6d16b1109e88368a5a9719742e28a30ff00ebe3d8fa8715ffaa46"
+      },
+      "model-00002-of-00007.safetensors": {
+        "size": 5040107375,
+        "sha256": "6394247eb54b945dd0d29cd29fc77a26573575d419c73c8b8075d63b89e89cbd"
+      },
+      "model-00003-of-00007.safetensors": {
+        "size": 5309039490,
+        "sha256": "677267e5808516df50aacf7ea9b388156901aac6b70c77a781708c6fe4c421bd"
+      },
+      "model-00004-of-00007.safetensors": {
+        "size": 5269865294,
+        "sha256": "cab1e494c925968c31be7502034576f4046c26e71fc23ee6f59a40063317c229"
+      },
+      "model-00005-of-00007.safetensors": {
+        "size": 5266925558,
+        "sha256": "cce33105d02b5ce64e8d4d45ddda0e90c760be25c1c683255510d903691ba8c2"
+      },
+      "model-00006-of-00007.safetensors": {
+        "size": 5360164735,
+        "sha256": "27fecdee1a97dc43e943c2541e0989b3e23c1c977df691f3a7332986e0ce62bc"
+      },
+      "model-00007-of-00007.safetensors": {
+        "size": 1068319037,
+        "sha256": "dc74cdf43a2e5f072801154001fe05b290117a73d8d6def012bfe8b3ade488a3"
+      },
+      "model.safetensors.index.json": {
+        "size": 251324,
+        "blob": "2ce82d6978e082662316ee581408b9d5ef6b5077"
+      },
+      "preprocessor_config.json": {
+        "size": 348,
+        "blob": "dd2ec73d9ed74b0d90b5db1a4bb0114e8a3ce600"
+      },
+      "tokenizer.json": {
+        "size": 13305274,
+        "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+      },
+      "tokenizer_config.json": {
+        "size": 8645,
+        "blob": "3d4cff7c4b6ccdd4b1eecebdd23568b6508997ca"
+      },
+      "video_preprocessor_config.json": {
+        "size": 343,
+        "blob": "3fa9225863807683f66050c9e1a39406bc524837"
+      },
+      "vocab.json": {
+        "size": 6970804,
+        "blob": "c36b3f76fb349636411f482a284d25df1bf7fdd1"
+      }
+    }
+  },
+  "muse": {
+    "repo": "mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit",
+    "revision": "1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607",
+    "architecture": "MuseGlimmerForConditionalGeneration",
+    "files": {
+      ".gitattributes": {
+        "size": 1570,
+        "blob": "52373fe24473b1aa44333d318f578ae6bf04b49b"
+      },
+      "LICENSE": {
+        "size": 11358,
+        "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      "README.md": {
+        "size": 1571,
+        "blob": "ac717e140697f8babd4b5a54177e3288c0154603"
+      },
+      "USAGE_POLICY.md": {
+        "size": 5238,
+        "blob": "10bbe6ff834157c48f0edfefa68ce29a50a95e88"
+      },
+      "chat_template.jinja": {
+        "size": 17034,
+        "blob": "57cf3bfd886ecc129d2a8e529c76fb7c83942915"
+      },
+      "config.json": {
+        "size": 6974,
+        "blob": "4efd42690b9a5b03a03a4586704d0b704804bf35"
+      },
+      "generation_config.json": {
+        "size": 178,
+        "blob": "6ab3d6ecf5717aa6b54ba392fdbf2b3cba78ea3f"
+      },
+      "mlx-vlm-muse-glimmer-1.5.patch": {
+        "size": 1719,
+        "blob": "d0ec96c467b22745e2558c92ef076909d9a56d51"
+      },
+      "model-00001-of-00004.safetensors": {
+        "size": 5310085288,
+        "sha256": "5430fe6128ca9b1fda39fc728874648a569507dcf91661240582101a039886d0"
+      },
+      "model-00002-of-00004.safetensors": {
+        "size": 5366299872,
+        "sha256": "9e424dea88297d775772315f3ea4251e43b0c425dac3fcbdc13c9edc8d7aea8c"
+      },
+      "model-00003-of-00004.safetensors": {
+        "size": 5343216792,
+        "sha256": "8a4dba0f0a11afb668d05442c2b3625932b6791a172b28b3095d2affc53fd5cc"
+      },
+      "model-00004-of-00004.safetensors": {
+        "size": 3494686040,
+        "sha256": "9273e4b3b9dd099e71cdd218f31f9dcd1fef5ba8b5f2eb3dd99302ff5ddbc38a"
+      },
+      "model.safetensors.index.json": {
+        "size": 217755,
+        "blob": "4742b59c8f5e9ecc4b3573f1f5721b1ce84818dd"
+      },
+      "processor_config.json": {
+        "size": 395,
+        "blob": "82e0b73bcf751936da5acdd82fb89d0257eec2e0"
+      },
+      "tokenizer.json": {
+        "size": 28129897,
+        "sha256": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+      },
+      "tokenizer_config.json": {
+        "size": 80016,
+        "blob": "b94eb2319f927ffdaa8e75c944dfb4113c2a5ab7"
+      }
+    }
+  },
+  "oss": {
+    "repo": "mlx-community/gpt-oss-120b-MXFP4-Q8",
+    "revision": "81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b",
+    "architecture": "GptOssForCausalLM",
+    "files": {
+      ".gitattributes": {
+        "size": 1570,
+        "blob": "52373fe24473b1aa44333d318f578ae6bf04b49b"
+      },
+      "README.md": {
+        "size": 845,
+        "blob": "bf9aac075801aca6d2f31c4b96460e8a1439cb7b"
+      },
+      "chat_template.jinja": {
+        "size": 16738,
+        "blob": "dc7bb11927d29f653ba2740f2db2c688fd77592f"
+      },
+      "config.json": {
+        "size": 50145,
+        "blob": "9ec07bbe9f05d909fd9bba61adeefb32d623770a"
+      },
+      "generation_config.json": {
+        "size": 177,
+        "blob": "86f91466555bd40e3de0b1edee3d5d82f4ccdbfe"
+      },
+      "model-00001-of-00013.safetensors": {
+        "size": 5260027926,
+        "sha256": "c3692bb0fc123293af32e17dc939fa1ef87dd150963fca7a58cadbf3562ff46f"
+      },
+      "model-00002-of-00013.safetensors": {
+        "size": 5173657574,
+        "sha256": "bf8ea7e21ff8f4a9a8661afcaa0a90581155964cead1cf1c2033b643abbded98"
+      },
+      "model-00003-of-00013.safetensors": {
+        "size": 5173657586,
+        "sha256": "445e4f8a8c252fe451eb62ae430e9af6b2c85bfc2d2af34f8faee2f40e48f0c2"
+      },
+      "model-00004-of-00013.safetensors": {
+        "size": 5173657575,
+        "sha256": "b972e48d40699369f10d9b1cfd3dbbfd2914dd7496ade85ae14bef7a383063d2"
+      },
+      "model-00005-of-00013.safetensors": {
+        "size": 5173657706,
+        "sha256": "399608391b6d16abff001c5869c8710341064b166fb9360082e8894d8a9d8d24"
+      },
+      "model-00006-of-00013.safetensors": {
+        "size": 5173657626,
+        "sha256": "6d9e0424beec92522062379b4f00be4d447f35f2dd057ace02f8ead6577b760b"
+      },
+      "model-00007-of-00013.safetensors": {
+        "size": 5173657702,
+        "sha256": "80e6307fc413d989040cc5b2932677945b9842742cb83e96d58179db06240743"
+      },
+      "model-00008-of-00013.safetensors": {
+        "size": 5173657676,
+        "sha256": "85c88fddcd9d5bdebecf176c8c3edb2d64f829ced37dceaf3d76345cc93d0865"
+      },
+      "model-00009-of-00013.safetensors": {
+        "size": 5173657674,
+        "sha256": "d443ebcb1fb6097fa61dad82a4b3fbff5ccc650001aacee54a65e43449e6b779"
+      },
+      "model-00010-of-00013.safetensors": {
+        "size": 5173657690,
+        "sha256": "781907fcb9d7bd076dc0ac36fdfbddc4dc6f01067b1b837e3776e310eb4ed418"
+      },
+      "model-00011-of-00013.safetensors": {
+        "size": 5173657706,
+        "sha256": "ede258480a82f497af7a200155478b11b660f81d55d47d584a1b2d27e6199c92"
+      },
+      "model-00012-of-00013.safetensors": {
+        "size": 5173657690,
+        "sha256": "0a9e7b091c456c021df01b7c726510a5bdb443158e43bb5ee83305cd96bf7f7d"
+      },
+      "model-00013-of-00013.safetensors": {
+        "size": 1216686375,
+        "sha256": "3bd7d905959bf7c27e61a8f322effd4e7f0dff81b02065393c5100b1159f29ae"
+      },
+      "model.safetensors.index.json": {
+        "size": 100431,
+        "blob": "98ba70e7d32ae356e37c7413fd20373f572d4384"
+      },
+      "special_tokens_map.json": {
+        "size": 440,
+        "blob": "6274cc1bd159aa75de771315558e5cac7dd8bea0"
+      },
+      "tokenizer.json": {
+        "size": 27868174,
+        "sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3"
+      },
+      "tokenizer_config.json": {
+        "size": 4200,
+        "blob": "c021cddb0a9dd35b1bf83a9f145be2d9b3757891"
+      }
+    }
+  }
+}

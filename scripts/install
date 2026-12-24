@@ -1,0 +1,31 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+. scripts/env
+mkdir -p models/{qwen,muse,oss} logs cache/home installers/node library benchmarks
+[[ $(uname -sm) == "Darwin arm64" ]] || { echo 'Apple Silicon macOS required'; exit 1; }
+if [[ ! -x cache/bootstrap/bin/uv ]]; then
+  python3 -m pip install --target cache/bootstrap uv==0.9.28
+fi
+uv python install 3.12.12
+[[ -x .venv/bin/python ]] || uv venv --python 3.12.12 .venv
+uv pip sync --python .venv/bin/python manifests/requirements.lock
+if [[ ! -x installers/node/node ]]; then
+  node -e 'if(process.arch!="arm64" || +process.versions.node.split(".")[0]<22)process.exit(1)'
+  cp "$(command -v node)" installers/node/node
+fi
+if [[ ! -x node_modules/.bin/pi ]] || ! cmp -s package-lock.json cache/npm.lock; then
+  npm ci --no-audit --no-fund --ignore-scripts
+  cp package-lock.json cache/npm.lock
+fi
+mkdir -p installers/encodings
+vocab=installers/encodings/o200k_base.tiktoken
+if [[ ! -f "$vocab" ]]; then
+  curl -fsSL --retry 3 -o "$vocab.part" https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken
+  mv "$vocab.part" "$vocab"
+fi
+echo "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d  $vocab" | shasum -a 256 -c -
+scripts/pi-tools
+scripts/relocate
+scripts/link
+bin/info-ark help
