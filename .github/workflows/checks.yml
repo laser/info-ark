@@ -4,13 +4,14 @@ permissions:
   contents: read
 jobs:
   home:
+    timeout-minutes: 5
     strategy:
       matrix:
         os: [macos-15, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: ./install.sh home
@@ -18,6 +19,6 @@ jobs:
       - run: |
           ./bin/info-ark up --no-browser &
           pid=$!
-          trap 'kill "$pid"' EXIT
-          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:18740/ | grep 'Field station'
-          curl -fsS http://127.0.0.1:18742/catalog
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 60 --retry-delay 1 --retry-connrefused --max-time 5 http://127.0.0.1:18740/ | grep 'Field station'
+          curl -fsS --max-time 5 http://127.0.0.1:18742/catalog || { cat logs/library.log; exit 1; }

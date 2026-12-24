@@ -29,7 +29,8 @@ class Publication(unittest.TestCase):
 
 class Home(unittest.TestCase):
     def setUp(self):
-        server=home.ThreadingHTTPServer((home.HOST,0),home.Handler)
+        with patch('socket.getfqdn',side_effect=AssertionError('Offline startup attempted DNS')):
+            server=home.LocalServer((home.HOST,0),home.Handler)
         self.manager=server.manager=home.Manager(False)
         self.server=server
         threading.Thread(target=server.serve_forever,daemon=True).start()

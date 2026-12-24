@@ -13,10 +13,11 @@ import threading
 import time
 import urllib.request
 import webbrowser
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import packs
+from offline_library import LocalServer
 from packs import ROOT, MLX, installed
 
 HOST = '127.0.0.1'
@@ -240,7 +241,7 @@ def main():
     if args.reader:
         import offline_library
         return offline_library.serve(with_wiki=False)
-    with ThreadingHTTPServer((HOST,PORT),Handler) as server:
+    with LocalServer((HOST,PORT),Handler) as server:
         manager=server.manager=Manager(args.downloads)
         signal.signal(signal.SIGTERM,lambda *_:sys.exit(0))
         try:

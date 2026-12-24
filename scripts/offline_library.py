@@ -4,6 +4,7 @@ import json
 import re
 import signal
 import sqlite3
+from socketserver import TCPServer
 import subprocess
 from contextlib import closing
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
@@ -17,6 +18,13 @@ STATES=('california','arizona','nevada','oregon')
 HOST='127.0.0.1'
 PORT=18742
 WIKI=18743
+
+class LocalServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer normally does a reverse DNS lookup even for 127.0.0.1.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address
+
 
 @functools.lru_cache(maxsize=4)
 def mbtiles(state):
@@ -81,7 +89,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 def serve(with_wiki=True):
     signal.signal(signal.SIGTERM,lambda *_:exit(0))
-    with ThreadingHTTPServer((HOST,PORT),functools.partial(Handler,directory=LIB)) as server:
+    with LocalServer((HOST,PORT),functools.partial(Handler,directory=LIB)) as server:
         server.home=not with_wiki
         server.wiki=None
         zim=next((LIB/'wikipedia').glob('*.zim'),None)
