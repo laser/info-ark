@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">InfoArk at a glance</title>
+  <desc id="desc">On one computer, use local AI chat, the Pi coding agent, programming documentation, Wikipedia, regional maps and your own PDFs. Installed features work offline.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="840" height="420" rx="20"/></clipPath>
+    <path id="pine" d="M0 0 -6 16 -3 15 -10 29 -6 27 -13 42 -2 40 -2 50 2 50 2 40 13 42 6 27 10 29 3 15 6 16Z"/>
+    <g id="branch" stroke="#59877b" stroke-width="3" fill="#faf7eb">
+      <path d="M0 0V33"/>
+      <circle r="5"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)" font-family="system-ui, sans-serif" text-anchor="middle" font-weight="650" fill="#133f38">
+    <rect width="840" height="420" fill="#faf7eb"/>
+    <!-- Six branches from the same local workstation. -->
+    <g transform="translate(0 132)">
+      <use href="#branch" x="140"/><use href="#branch" x="420"/><use href="#branch" x="700"/>
+    </g>
+    <g transform="translate(0 288) scale(1 -1)">
+      <use href="#branch" x="140"/><use href="#branch" x="420"/><use href="#branch" x="700"/>
+    </g>
+    <rect y="162" width="840" height="96" fill="#123e38"/>
+    <!-- A small version of the field station landscape. -->
+    <g transform="translate(0 162)">
+      <circle cx="94" cy="36" r="21" fill="#ffbd73"/>
+      <path fill="#528579" d="M0 64 38 40 55 51 104 31 142 66 182 42 259 96H0Z"/>
+      <path fill="#96bba5" d="M0 68 60 21 104 62 128 45 205 96H0Z"/>
+      <path fill="#faf7eb" d="M33 42 60 21 82 42 59 33 52 39 51 34Z"/>
+      <path fill="#285e53" d="M0 72 30 51 59 67 94 57 153 96H0Z"/>
+      <g fill="#0c302e">
+        <path d="M0 64 72 77 116 96H0Z"/>
+        <use href="#pine" transform="translate(13 18) scale(1.3)"/>
+        <use href="#pine" x="38" y="37"/><use href="#pine" x="66" y="44"/>
+      </g>
+      <path fill="#528579" d="M565 96 665 44 684 57 750 19 790 54 818 27 840 43V96Z"/>
+      <path fill="#96bba5" d="M631 96 711 28 764 77 799 44 840 70V96Z"/>
+      <path fill="#faf7eb" d="M683 52 711 28 739 54 717 43 710 47 705 41Z"/>
+      <path fill="#285e53" d="M690 96 760 50 795 72 840 43V96Z"/>
+      <g fill="#0c302e">
+        <path d="M711 96 800 72 840 65V96Z"/>
+        <use href="#pine" x="777" y="41"/><use href="#pine" x="807" y="34"/>
+        <use href="#pine" transform="translate(831 11) scale(1.4)"/>
+      </g>
+      <text x="420" y="46" font-size="43" fill="#fff9ed" letter-spacing="-1.5">InfoArk</text>
+      <text x="420" y="76" font-size="22" font-weight="500" fill="#d8eee1">Offline on your computer</text>
+    </g>
+    <g stroke="#133f38" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Conversation -->
+      <g transform="translate(103 17)">
+        <path fill="#ffc476" d="M27 19H65Q72 19 72 26V45Q72 52 65 52H62V61L48 52H27Z"/>
+        <path fill="#a2dbc5" d="M11 3H47Q56 3 56 12V32Q56 41 47 41H25L10 52V41Q2 41 2 32V12Q2 3 11 3Z"/>
+        <g stroke="none"><circle cx="17" cy="22" r="3.4"/><circle cx="29" cy="22" r="3.4"/><circle cx="41" cy="22" r="3.4"/></g>
+      </g>
+      <!-- Terminal -->
+      <g transform="translate(385 21)">
+        <rect width="70" height="53" rx="7" fill="#20574e"/>
+        <path fill="#a2dbc5" d="M0 14V7Q0 0 7 0H63Q70 0 70 7V14Z"/>
+        <path d="M10 7H11M19 7H20"/>
+        <path d="M15 24 25 33 15 42M34 42H49" stroke="#ffcf88" fill="none" stroke-width="4"/>
+      </g>
+      <!-- Programming reference -->
+      <g transform="translate(669 18)">
+        <rect x="3" width="57" height="60" rx="5" fill="#ffc476"/>
+        <path d="M3 53Q3 47 10 47H60V59H10Q3 59 3 53Z" fill="#fffdf5"/>
+        <path d="M20 16 12 23 20 30M43 16 51 23 43 30M35 12 28 34" fill="none"/>
+      </g>
+      <!-- Encyclopedia -->
+      <g transform="translate(140 332)">
+        <circle r="29" fill="#a2dbc5"/>
+        <ellipse rx="14" ry="29" fill="none" stroke-width="3"/>
+        <path d="M-25 -14Q0 -7 25 -14M-29 0H29M-25 14Q0 7 25 14" fill="none" stroke-width="3"/>
+        <path fill="#fffdf5" d="M-35 5Q-17 1 0 11Q17 1 35 5V28Q17 24 0 34Q-17 24 -35 28Z"/>
+        <path d="M0 11V34"/>
+      </g>
+      <!-- Regional maps -->
+      <g transform="translate(384 304)">
+        <path fill="#a2dbc5" d="M2 17 25 9 48 17 70 9V52L48 60 25 52 2 60Z"/>
+        <path fill="#fffdf5" d="M25 9 48 17V60L25 52Z"/>
+        <path fill="#ffad6a" d="M58 15Q58 24 41 42Q24 24 24 15A17 17 0 0 1 58 15Z"/>
+        <circle cx="41" cy="15" r="6" fill="#fffdf5"/>
+      </g>
+      <!-- Personal documents -->
+      <g transform="translate(666 304)">
+        <path fill="#a2dbc5" d="M0 8H23L31 16H66V57H0Z"/>
+        <path fill="#fffdf5" d="M13 40V0H42L54 12V40Z"/>
+        <path d="M42 0V12H54M22 17H34M22 24H44" fill="none"/>
+        <path fill="#ffc476" d="M0 57 7 32H72L65 57Z"/>
+      </g>
+    </g>
+    <g font-size="30" letter-spacing="-.7">
+      <text x="140" y="112">Local AI chat</text>
+      <text x="420" y="112">Pi coding agent</text>
+      <text x="700" y="112">Code docs</text>
+      <text x="140" y="399">Wikipedia</text>
+      <text x="420" y="399">Maps</text>
+      <text x="700" y="399">My PDFs</text>
+    </g>
+  </g>
+</svg>

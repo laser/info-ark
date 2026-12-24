@@ -1,6 +1,8 @@
 # InfoArk
 
-A local AI chat and field library for Apple Silicon and Linux. Start services from a browser, search downloaded maps and programming docs, read Wikipedia and open personal PDFs. Installed resources work without internet access.
+![InfoArk brings local AI chat, the Pi coding agent, programming docs, Wikipedia, maps and personal PDFs together on your computer.](docs/overview.svg)
+
+InfoArk is an offline AI assistant and reference library for Apple Silicon and Linux. Choose what to download while connected, then use it all without internet access.
 
 ## Quick start
 
