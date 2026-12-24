@@ -13,11 +13,11 @@ export NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
 unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy OPENAI_API_KEY ANTHROPIC_API_KEY GOOGLE_API_KEY GEMINI_API_KEY HF_TOKEN
 python="$root/.venv/bin/python"
 [[ -x "$python" ]] || { echo "Run $root/install.sh first" >&2; exit 1; }
-if [[ ${1:-} == up || ! -x "$root/.venv/bin/omlx" ]]; then
+if [[ ${1:-} == pi ]]; then shift; set -- chat "$@"; fi
+if [[ ${1:-up} == up ]]; then
   cd "$root"
   case ${1:-} in
     up) shift ;;
-    help) set -- --help ;;
   esac
   for arg in "$@"; do
     if [[ $arg == --downloads ]]; then
@@ -25,8 +25,10 @@ if [[ ${1:-} == up || ! -x "$root/.venv/bin/omlx" ]]; then
     fi
   done
   set -- "$python" -IB scripts/home.py "$@"
-else
+elif [[ -x "$root/.venv/bin/omlx" ]]; then
   set -- "$python" -IB "$root/scripts/workstation.py" "$@"
+else
+  set -- "$python" -IB "$root/scripts/terminal.py" "$@"
 fi
 if [[ $(uname -s) == Darwin ]]; then
   exec /usr/bin/sandbox-exec -f "$root/config/offline.sb" "$@"

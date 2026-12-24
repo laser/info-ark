@@ -8,7 +8,7 @@ Use a trusted APFS SSD with room for the complete installation. FAT32 will fail 
 
 ```sh
 cd ~/dev/info-ark
-make stop
+info-ark stop
 make verify
 make backup DEST="/Volumes/Rescue/Backups"
 ```
@@ -32,7 +32,7 @@ Restore refuses an existing destination. For a raw Finder copy already in place,
 
 If there is no writable directory on PATH, or an existing info-ark command, use `~/dev/info-ark/bin/info-ark` directly. To add it temporarily, run `export PATH="$HOME/dev/info-ark/bin:$PATH"`. The launcher leaves other commands alone. Run `info-ark library` to open the [field library](library.md) after recovery.
 
-Runtime recovery uses macOS utilities including Bash, rsync, sandbox-exec, sysctl and the OS Metal drivers. These are not bundled. Apple may remove sandbox-exec in a future release. The launcher fails closed if isolation cannot start. A clean Mac may need Apple software updates or approval to run transferred binaries. Never disable system security to work around this. Git and make require Apple's command line tools. Without those, run `scripts/offline-test` directly and skip Git initialization. Rebuilding from source with make install requires host Python with pip, Git, npm, ARM Node and access to the pinned online distributions. Use the verified runtime copy for offline recovery. No subscription or cloud key is part of the runtime.
+Runtime recovery uses macOS utilities including Bash, rsync, sandbox-exec, sysctl and the OS Metal drivers. These are not bundled. Apple may remove sandbox-exec in a future release. The launcher fails closed if isolation cannot start. A clean Mac may need Apple software updates or approval to run transferred binaries. Never disable system security to work around this. Git and make require Apple's command line tools. Without those, run `scripts/offline-test` directly and skip Git initialization. Rebuilding from source with `./install.sh mlx` requires host Python with pip, Git and access to the pinned online distributions. Use the verified runtime copy for offline recovery. No subscription or cloud key is part of the runtime.
 
 ## Tested recovery scope
 

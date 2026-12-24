@@ -35,13 +35,32 @@ The [home screen](http://127.0.0.1:18740/) opens in your browser. If the install
 | Command | Contents |
 |---|---|
 | `./install.sh home` | Home screen and personal PDF reader, no model downloads |
-| `./install.sh minimal` | Home and Qwen |
-| `./install.sh` | Home, Qwen and programming references |
-| `./install.sh complete` | All models for the selected backend, programming docs, four state maps, California address indexes and English Wikipedia |
+| `./install.sh minimal` | Home, Qwen and Pi |
+| `./install.sh` | Home, Qwen, Pi and programming references |
+| `./install.sh complete` | All models for the selected backend, Pi, programming docs, four state maps, California address indexes and English Wikipedia |
+| `./install.sh pi` | Add Pi, Node.js and search tools to an existing installation |
+| `./install.sh mlx` | Apple Silicon only, all three large MLX models (115 GB), Pi and programming docs |
 
-New installations use llama.cpp and Qwen 2.5 1.5B Q4_K_M. Allow about 1.4 GiB for the standard content plus temporary space. Wikipedia alone adds about 119 GiB. California address indexing needs additional working space and an available upstream snapshot. Select the maps as well to use the address index. Existing oMLX installations retain their pinned MLX models, with much higher disk and memory requirements. Re-running the installer skips completed packs.
+New portable installations use llama.cpp and [Qwen3 4B Instruct 2507 Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF). Allow about 3 GiB for the standard content plus temporary space. Wikipedia alone adds about 119 GiB. California address indexing needs additional working space and an available upstream snapshot. Select the maps as well to use the address index. Existing oMLX installations retain their pinned MLX models, with much higher disk and memory requirements. Re-running the installer skips completed packs.
 
-Use Bash, Python 3.11+ with venv and pip, curl, tar and a modern browser with WebGL for maps. Address indexing also requires unzip. Keep the system Python installation in place. Builds target Apple Silicon and Linux x86_64 or aarch64 with Ubuntu-compatible libraries. Linux uses the CPU binaries and still needs end-to-end testing. Intel Macs are unsupported. The portable installer has no Node or Pi dependency.
+Use Bash, Python 3.11+ with venv and pip, curl, tar and a modern browser with WebGL for maps. Address indexing also requires unzip. Keep the system Python installation in place. Builds target Apple Silicon and Linux x86_64 or aarch64 with Ubuntu-compatible libraries. Linux uses the CPU binaries and still needs end-to-end testing. Intel Macs are unsupported. The installer provisions a private Node.js runtime, Pi, fd and ripgrep. No global Node.js or npm installation is needed.
+
+### Pi in the terminal
+
+```sh
+info-ark chat
+info-ark chat 'Explain how to check the free space on this computer.'
+info-ark agent
+info-ark doctor
+```
+
+`info-ark` opens Home. Use `info-ark chat` for Pi without tools and `info-ark agent` for file and shell access in the current directory. Agent mode can modify files and run commands as you. Use a trusted working directory. On Linux, shell tools can access the network when connected. Check important answers against the actual files and commands.
+
+Pi uses local settings in `cache/pi`. The launcher selects the local provider and disables extension discovery and online updates. On the portable installation, Pi starts a local model server and stops it on exit. If Home is already open, Pi uses Home’s server and leaves it running. Use `/exit` to leave Pi. To add Pi later, use **Downloads** in `info-ark up --downloads`, then install Qwen if you have no model.
+
+### What is Make for?
+
+Make is optional. Run `make` to see the shortcuts, `make install` to run `./install.sh`, or `make test` for the checks applicable to this installation. The other targets maintain the full Apple Silicon recovery environment. Normal startup and chat use the `info-ark` command.
 
 ### Offline use and privacy
 
@@ -51,7 +70,7 @@ The public source tree excludes models, library payloads, personal documents and
 
 ## Optional Apple Silicon workstation
 
-The rest of this guide covers the separate, high-memory oMLX and Pi installation created with `make install` and `make download-models`. Use a separate checkout for this configuration. The command `info-ark` starts Pi with Qwen. Use `info-ark up` for the same browser home screen.
+The rest of this guide covers the separate, high-memory oMLX and Pi installation created with `./install.sh mlx`. Use a separate checkout for this configuration. The command `info-ark chat` starts Pi with Qwen. Use `info-ark up` for the same browser home screen.
 
 ## Open Wikipedia, maps and manuals
 
@@ -72,12 +91,12 @@ Press **Ctrl+C** in the library terminal to stop the reader and Wikipedia. If a 
 
 `info-ark start` starts the AI server. The address it prints, `http://127.0.0.1:18741/v1`, goes in an OpenAI-compatible app’s **Base URL** field. Opening it directly in a browser returns `{"detail":"Not Found"}`. To check the server in a browser, open the [model list](http://127.0.0.1:18741/v1/models) for JSON. See [Local API](#local-api) for curl examples.
 
-The library runs independently. You can use it without starting the AI server. To chat, run `info-ark` in Terminal and type your question there. If the library is running, use a second terminal tab.
+The library runs independently. You can use it without starting the AI server. To chat, run `info-ark chat` in Terminal and type your question there. If the library is running, use a second terminal tab.
 
 ## Daily use
 
 ```sh
-info-ark
+info-ark chat
 info-ark qwen
 info-ark muse
 info-ark oss
@@ -145,20 +164,19 @@ The following maintenance commands run from the project root. Only online instal
 
 ```sh
 cd ~/dev/info-ark
-make install
-make download-models
-make start
-make status
-make doctor
+./install.sh mlx
+info-ark start
+info-ark status
+info-ark doctor
 make test
 make verify
-make benchmark
+info-ark benchmark
 make offline-test
-make stop
+info-ark stop
 make backup DEST="/Volumes/Rescue/Backups"
 ```
 
-Use `make install` on a Mac with Python 3.11 or newer with pip, Git, Node 24 ARM64, npm and make. It reuses a compatible local installation. For an offline move use [recovery](docs/recovery.md). The separate restore command from the backup directory is `./scripts/restore "$HOME/dev/info-ark"`. Run `make library-install` to populate the [reference collection](docs/library.md) on a new online installation. Browse with `info-ark library` at http://127.0.0.1:18742/.
+Use `./install.sh mlx` on an Apple Silicon Mac with Python 3.11 or newer, pip and Git. It reuses a compatible local installation. For an offline move use [recovery](docs/recovery.md). The separate restore command from the backup directory is `./scripts/restore "$HOME/dev/info-ark"`. Run `make library-install` to populate the [reference collection](docs/library.md) on a new online installation. Browse with `info-ark library` at http://127.0.0.1:18742/.
 
 Downloads go directly to the three alias directories. Each .part file resumes in place. No second Hugging Face weight cache is needed. The model manifest records snapshot revisions and upstream hashes. Verification covers large-file SHA-256 and ordinary Git blob IDs, plus SHA-256 for every downloaded file and the packaged runtime. The runtime checksum list describes this exact installation. A fresh build can have different generated files or Node bytes. Review changes before creating a new baseline with `.venv/bin/python -IB scripts/runtime.py record`. Never rebaseline a suspect backup.
 

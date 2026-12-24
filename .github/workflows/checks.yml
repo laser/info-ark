@@ -15,7 +15,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: ./install.sh home
-      - run: .venv/bin/python -m unittest discover -s tests -p test_home.py -v
+      - run: ./install.sh pi
+      - run: make test
+      - run: ./bin/info-ark doctor
       - run: |
           ./bin/info-ark up --no-browser &
           pid=$!

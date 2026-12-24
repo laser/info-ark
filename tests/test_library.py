@@ -12,12 +12,13 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 import offline_library as lib
-import workstation
 from unittest.mock import patch
 
 
+@unittest.skipUnless((lib.ROOT/'.venv/bin/omlx').is_file(),'MLX launcher')
 class LibraryCommand(unittest.TestCase):
     def test_shell_completion(self):
+        import workstation
         for cmd in ('library', 'library/'):
             with patch.object(lib, 'serve') as serve:
                 workstation.main([cmd])

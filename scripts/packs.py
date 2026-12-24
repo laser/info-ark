@@ -11,6 +11,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+import pi_runtime
+
 LIB = ROOT/'library'
 MLX = (ROOT/'.venv/bin/omlx').is_file()
 ARCH = (platform.system(), platform.machine())
@@ -23,7 +26,7 @@ BUILDS = {
                           'linux-aarch64','a9898fc5363437327350db669bbc03dcc7ecfd498dae727d7184bebe77019514'),
 }
 LLAMA = ROOT/'installers/llama-b13698/llama-server'
-GGUF = ROOT/'models/qwen2.5-1.5b-instruct-q4_k_m.gguf'
+GGUF = ROOT/'models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf'
 ZIM = LIB/'wikipedia/wikipedia_en_all_maxi_2026-08.zim'
 KIWIX = LIB/'tools'/('kiwix-tools_'+BUILDS[ARCH][2]+'-3.8.2' if ARCH in BUILDS else 'unsupported')/'kiwix-serve'
 FILES = json.loads((ROOT/'config/library-files.json').read_text())
@@ -31,11 +34,13 @@ STATES = ['california','arizona','oregon','nevada']
 MODELS = json.loads((ROOT/'manifests/models.json').read_text()) if MLX else {}
 NAMES = {k:(m['repo'].split('/')[-1], sum(f['size'] for f in m['files'].values())/2**30) for k,m in MODELS.items()}
 if not MLX:
-    NAMES['qwen'] = ('Qwen 2.5 · 1.5B', 1.2)
-NAMES.update(docs=('Programming docs',0.2),
+    NAMES['qwen'] = ('Qwen 3 · 4B', 2.4)
+NAMES.update(pi=(f'Pi terminal · {pi_runtime.VERSION}',0.3), docs=('Programming docs',0.2),
              maps=('Western US maps',1.6),
              addresses=('California addresses',1.4), wiki=('English Wikipedia',119))
-PROFILES = dict(home=[], minimal=['qwen'], standard=['qwen','docs'], complete=list(NAMES))
+PROFILES = dict(home=[], minimal=['qwen','pi'], standard=['qwen','pi','docs'], complete=list(NAMES))
+if MLX:
+    PROFILES['mlx']=[*MODELS,'pi','docs']
 
 
 def files_for(key):
@@ -45,11 +50,13 @@ def files_for(key):
 
 
 def installed(key):
+    if key=='pi':
+        return pi_runtime.installed()
     if key in MODELS:
         return all((p:=ROOT/'models'/key/name).is_file() and p.stat().st_size==meta['size']
                    for name,meta in MODELS[key]['files'].items())
     if key=='qwen':
-        return LLAMA.is_file() and GGUF.is_file() and GGUF.stat().st_size==1117320736
+        return LLAMA.is_file() and GGUF.is_file() and GGUF.stat().st_size==2497281120
     if key=='wiki':
         return ZIM.is_file() and ZIM.stat().st_size==127418087648 and os.access(KIWIX,os.X_OK)
     if key=='addresses':
@@ -101,7 +108,9 @@ def install(key):
         print('Already installed',key,flush=True)
         return
     print('Installing',key,flush=True)
-    if key in MODELS:
+    if key=='pi':
+        pi_runtime.install(ARCH,fetch)
+    elif key in MODELS:
         run(sys.executable,'-IB','scripts/download.py',key)
     elif key=='qwen':
         arch,sha,*_ = BUILDS[ARCH]
@@ -109,8 +118,8 @@ def install(key):
         fetch('https://github.com/ggml-org/llama.cpp/releases/download/b13698/'+archive.name,archive,sha)
         run('tar','-xzf',archive,'-C',ROOT/'installers')
         run(LLAMA,'--version')
-        fetch('https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/'+GGUF.name,
-              GGUF,'6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e')
+        fetch('https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/'+GGUF.name,
+              GGUF,'3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597')
     elif key=='wiki':
         archive = Path(str(KIWIX.parent)+'.tar.gz')
         fetch('https://download.kiwix.org/release/kiwix-tools/'+archive.name,archive,BUILDS[ARCH][3])

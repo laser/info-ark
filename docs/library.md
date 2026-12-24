@@ -37,7 +37,7 @@ git clone library/sources/git/info-ark.bundle /tmp/info-ark-source
 
 The first command reads the complete library and checks its SHA-256 inventory. The second refreshes the project bundle and its separate digest from committed Git history. The third demonstrates an offline clone. Git-tracked source excludes the library and model weights. Keep a complete backup for offline use.
 
-For a new online installation run `make install` and `make library-install`. The latter downloads the collection, generates map indexes, and records a local inventory. Geofabrik and DevDocs publish rolling datasets. Retain an SSD backup to reproduce these exact bytes. Never use a new inventory to dismiss a failed integrity check. The Wikipedia downloader checks 4 MiB pieces against Kiwix Metalink and the assembled ZIM against a pinned SHA-256. Interrupted transfers resume on rerun. Do not run two download jobs for the same file.
+For a new online installation run `./install.sh mlx` and `make library-install`. The latter downloads the collection, generates map indexes, and records a local inventory. Geofabrik and DevDocs publish rolling datasets. Retain an SSD backup to reproduce these exact bytes. Never use a new inventory to dismiss a failed integrity check. The Wikipedia downloader checks 4 MiB pieces against Kiwix Metalink and the assembled ZIM against a pinned SHA-256. Interrupted transfers resume on rerun. Do not run two download jobs for the same file.
 
 Use `make backup DEST="/Volumes/Rescue/Backups"` after downloads finish. The [recovery procedure](recovery.md) includes both the model environment and library.
 

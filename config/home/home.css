@@ -50,3 +50,9 @@ form{margin:18px 0}
 form button,.row button.start{background:var(--green);color:white}
 @media(max-width:900px){.columns{grid-template-columns:1fr}.hero{background-size:62% 100%}header .bar{gap:20px}}
 @media(max-width:650px){.hero{background-size:100% 49%;padding:24px 22px 130px}.columns{gap:24px}.bar{flex-wrap:wrap}header .bar{padding-top:15px;gap:5px}nav{order:3;width:100%}nav a{padding:12px 0}section{margin:20px 0}.card,.row{padding:14px}.card{font-size:16px}#links{gap:10px}footer,.row{flex-wrap:wrap}.mode{font-size:12px;padding:4px 9px}strong{font-size:18px}.hero p{font-size:14px}}
+
+.terminal{padding:18px 21px}
+.terminal p{font-size:14px;margin:12px 0 4px}
+.terminal code{display:block;background:#eff4ef;border-radius:6px;padding:6px 10px;user-select:all}
+.terminal a{display:inline-block;margin-top:8px}
+.terminal a[hidden]{display:none}

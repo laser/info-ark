@@ -4,10 +4,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 profile=${1:-standard}
 case "$profile" in
-  minimal|standard|complete|home) ;;
-  *) echo 'Usage: ./install.sh [minimal|standard|complete|home]' >&2; exit 2 ;;
+  minimal|standard|complete|home|pi|mlx) ;;
+  *) echo 'Usage: ./install.sh [minimal|standard|complete|home|pi|mlx]' >&2; exit 2 ;;
 esac
 mkdir -p cache logs installers models library/reference library/manuals
+if [[ $profile == mlx ]]; then
+  scripts/install-mlx
+fi
 if [[ ! -x .venv/bin/python ]]; then
   python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3,11) else "Install Python 3.11+ with venv first")'
   python3 -m venv .venv

@@ -28,7 +28,7 @@ if __name__=='__main__':
               'pi':json.loads(Path('node_modules/@earendil-works/pi-coding-agent/package.json').read_text())['version'],
               'fd':subprocess.check_output(['installers/pi-tools/fd','--version'],text=True).strip(),
               'ripgrep':subprocess.check_output(['installers/pi-tools/rg','--version'],text=True).splitlines()[0],
-              'uv':'0.9.28','npm':subprocess.check_output(['npm','-v'],text=True).strip(),
+              'uv':'0.9.28','npm':(Path('installers/node/npm-version').read_text().strip() if Path('installers/node/npm-version').exists() else subprocess.check_output(['npm','-v'],text=True).strip()),
               'python_packages':dict(sorted(versions.items()))}
         Path('manifests/software.json').write_text(json.dumps(data,indent=2)+'\n')
         record.write_text(''.join(runtime()))

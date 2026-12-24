@@ -54,6 +54,10 @@ function row(title,detail,label,handler,active=false){
 function render(){
   const {services,packs,free,downloads,job,backend,pdfs}=state
   const models=Object.keys(packs).filter(k=>packs[k].model&&packs[k].installed)
+  const piReady=packs.pi.installed && models.length>0
+  el('pi-status').textContent=piReady?'Ready · Run in a terminal':packs.pi.installed?'Install a model to use Pi.':'Pi is not installed.'
+  el('pi-actions').hidden=!piReady
+  el('pi-install').hidden=piReady
   const count=Object.values(services).filter(s=>s==='running').length
   el('overview').textContent=count+' of 3 services running  ·  '+models.length+' local model'+(models.length===1?'':'s')
   el('mode').textContent=downloads?'Downloads enabled':'Offline mode'

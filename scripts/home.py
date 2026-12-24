@@ -24,6 +24,7 @@ HOST = '127.0.0.1'
 PORT = 18740
 URL = f'http://{HOST}:{PORT}'
 PORTS = dict(ai=18741, library=18742, wiki=18743)
+SESSION = ROOT/'cache/home-session'
 WEB = ROOT/'config/home'
 PY = sys.executable
 CLI = ROOT/'bin/info-ark'
@@ -97,7 +98,7 @@ class Manager:
                 sp.run([CLI,'start'],check=True)
                 return
             cmd=[packs.LLAMA,'-m',packs.GGUF,'--host',HOST,'--port','18741',
-                 '--alias','qwen','-c','4096','--offline','--no-webui']
+                 '--alias','qwen','-c','16384','--parallel','1','--temp','0.1','--offline','--no-webui']
         elif key=='wiki':
             if not installed('wiki'):
                 raise ValueError('Install Wikipedia first.')
@@ -243,6 +244,7 @@ def main():
         return offline_library.serve(with_wiki=False)
     with LocalServer((HOST,PORT),Handler) as server:
         manager=server.manager=Manager(args.downloads)
+        SESSION.write_text(manager.token)
         signal.signal(signal.SIGTERM,lambda *_:sys.exit(0))
         try:
             manager.start('library')
@@ -256,6 +258,7 @@ def main():
         except KeyboardInterrupt:
             pass
         finally:
+            SESSION.unlink(missing_ok=True)
             manager.close()
 
 

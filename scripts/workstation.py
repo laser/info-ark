@@ -14,6 +14,7 @@ import psutil
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
+from pi_runtime import command as pi
 CACHE = ROOT/'cache'
 STATE = CACHE/'server.json'
 PI = CACHE/'pi'
@@ -25,7 +26,8 @@ PORT = SETTINGS['server']['port']
 BASE = f'http://127.0.0.1:{PORT}'
 PROMPT = (CONF/'pi/chat.txt').read_text().strip()
 HELP = """info-ark up [--downloads]        Open the local home screen
-info-ark [qwen|muse|oss] [prompt]   Private chat, no tools (default qwen)
+info-ark chat [prompt]           Pi chat, tools disabled (Qwen)
+info-ark qwen|muse|oss [prompt]  Choose a local chat model
 info-ark agent [qwen|muse|oss]      Pi with local file and shell tools
 info-ark start | stop | status | models | doctor | benchmark | help
 info-ark library                  Browse offline maps, references and Wikipedia
@@ -135,19 +137,6 @@ def stop():
         STATE.unlink(missing_ok=True)
 
 
-def pi(alias, agent=False, prompt=None, cwd=None):
-    args = [ROOT/'installers/node/node',ROOT/'node_modules/.bin/pi','--offline',
-            '--provider','local','--model',alias,'--models','local/*',
-            '--no-extensions','--no-skills','--no-prompt-templates','--no-themes','--no-mcp']
-    if agent:
-        args += ['--tools','read,bash,edit,write,grep,find,ls']
-    else:
-        args += ['--no-tools','--extension',CONF/'pi/chat.mjs','--no-context-files','--system-prompt',PROMPT,'--no-session']
-    if prompt:
-        args += ['--print','--no-session','--',prompt]
-    return args
-
-
 def status(doctor=False):
     print(BASE+'/v1', 'server running' if process() else 'stopped')
     loaded = set()
@@ -212,8 +201,12 @@ def main(args):
         run(args[1:])
     else:
         agent = cmd=='agent'
+        if cmd=='chat':
+            args=['qwen',*args[1:]]
         if agent:
             args = args[1:]
+            if args and args[0] not in MODELS:
+                args=['qwen',*args]
         a = args[0] if args else 'qwen'
         if a not in MODELS:
             sys.exit(HELP)

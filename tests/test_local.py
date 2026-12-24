@@ -9,6 +9,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+if not (Path(__file__).resolve().parents[1]/'.venv/bin/omlx').is_file():
+    raise unittest.SkipTest('MLX integration tests')
 import workstation as w
 from download import check
 
